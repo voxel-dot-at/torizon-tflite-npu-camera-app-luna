@@ -1,0 +1,18 @@
+services:
+  tflite-npu-camera-app-luna:
+    image: docker.io/voxeldotat/tflite-npu-camera-app-luna:latest
+    privileged: true
+    environment:
+      # Auto-detect capture device (scaler → HDMI RX → /dev/video0)
+      # Override with explicit device node if needed:
+      # - CAPTURE_DEVICE=/dev/video3
+      - USE_HW_ACCELERATED_INFERENCE=1
+      - MINIMUM_SCORE=0.55
+      - CAPTURE_RESOLUTION_X=640
+      - CAPTURE_RESOLUTION_Y=480
+    volumes:
+      - /dev:/dev
+      - /dev/dri:/dev/dri
+      - /tmp:/tmp
+      - /run/udev:/run/udev
+    restart: "no"
